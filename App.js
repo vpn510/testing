@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom'
 import { UserProvider } from './context/UserContext'
 import Home from './pages/Home'
 import Repository from './pages/Repository'
@@ -11,13 +11,13 @@ function App() {
   return (
     <UserProvider>
       <Router>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/repositories" element={<Repository />} />
-          <Route path="/repositories/:repoName" element={<RepositoryItemDetails />} />
-          <Route path="/analysis" element={<Analysis />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Switch>
+          <Route path="/" exact component={Home} />
+          <Route path="/repositories" exact component={Repository} />
+          <Route path="/repositories/:repoName" exact component={RepositoryItemDetails} />
+          <Route path="/analysis" exact component={Analysis} />
+          <Route component={NotFound} />
+        </Switch>
       </Router>
     </UserProvider>
   )
